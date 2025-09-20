@@ -86,13 +86,7 @@
                 const price = parseFloat(priceInput.value);
                 if (isNaN(price) || price <= 0) {
                   e.preventDefault();
-                  alert('Please enter a valid price greater than 0');
-                  priceInput.focus();
-                  return;
-                }
-                if (price > 999999) {
-                  e.preventDefault();
-                  alert('Price cannot exceed 999,999');
+                  alert('Vui lòng nhập giá hợp lệ lớn hơn 0');
                   priceInput.focus();
                   return;
                 }
@@ -165,7 +159,7 @@
         priceInputs.forEach(input => {
           input.addEventListener('input', function() {
             const price = parseFloat(this.value);
-            if (!isNaN(price) && price > 0 && price <= 999999) {
+            if (!isNaN(price) && price > 0) {
               this.classList.remove('is-invalid');
               this.classList.add('is-valid');
             } else if (this.value.trim().length > 0) {

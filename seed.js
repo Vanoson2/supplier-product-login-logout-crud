@@ -4,6 +4,7 @@
 import mongoose from "mongoose";
 import Supplier from "./models/Supplier.js";
 import Product from "./models/Product.js";
+import User from "./models/User.js";
 import dotenv from "dotenv";
 
 dotenv.config();
@@ -16,9 +17,27 @@ async function seedDatabase() {
     console.log("✅ Connected to MongoDB");
 
     // Xóa dữ liệu cũ
+    await User.deleteMany({});
     await Supplier.deleteMany({});
     await Product.deleteMany({});
     console.log("🗑️ Cleared existing data");
+
+    // Tạo user mẫu
+    const users = await User.create([
+      {
+        username: "admin",
+        email: "admin@example.com",
+        password: "123456",
+        phone: "0901234567"
+      },
+      {
+        username: "manager",
+        email: "manager@example.com", 
+        password: "123456",
+        phone: "0907654321"
+      }
+    ]);
+    console.log(`✅ Created ${users.length} users`);
 
     // Tạo dữ liệu mẫu cho Suppliers
     const suppliers = await Supplier.create([
@@ -41,6 +60,11 @@ async function seedDatabase() {
         name: "Công ty GHI Ltd",
         address: "321 Đường Điện Biên Phủ, Quận Bình Thạnh, TP.HCM",
         phone: "028-9999-8888"
+      },
+      {
+        name: "Tập đoàn Tech Solutions",
+        address: "50 Đường Cách Mạng Tháng 8, Quận 10, TP.HCM",
+        phone: "028-7777-6666"
       }
     ]);
     console.log(`✅ Created ${suppliers.length} suppliers`);
@@ -48,99 +72,97 @@ async function seedDatabase() {
     // Tạo dữ liệu mẫu cho Products
     const products = await Product.create([
       {
-        name: "Laptop Dell XPS 13",
-        price: 25000000,
-        quantity: 15,
-        address: "Số 1, Đường ABC, Quận 1, TP.HCM",
-        phone: "0901-234-567",
+        name: "Laptop Dell Inspiron 15",
+        price: 15999000,
+        quantity: 50,
         supplierId: suppliers[0]._id
       },
       {
-        name: "iPhone 15 Pro",
-        price: 30000000,
+        name: "iPhone 14 Pro Max", 
+        price: 28999000,
         quantity: 25,
-        address: "Số 2, Đường XYZ, Quận 1, TP.HCM",
-        phone: "0902-345-678",
-        supplierId: suppliers[0]._id
+        supplierId: suppliers[1]._id
       },
       {
-        name: "Samsung Galaxy S24",
-        price: 22000000,
+        name: "Samsung Galaxy S23",
+        price: 19999000,
         quantity: 30,
-        address: "Số 3, Đường DEF, Quận 3, TP.HCM",
-        phone: "0903-456-789",
         supplierId: suppliers[1]._id
       },
       {
         name: "MacBook Air M2",
-        price: 28000000,
-        quantity: 10,
-        address: "Số 4, Đường GHI, Quận Bình Thạnh, TP.HCM",
-        phone: "0904-567-890",
-        supplierId: suppliers[1]._id
+        price: 32999000,
+        quantity: 15,
+        supplierId: suppliers[0]._id
       },
       {
-        name: "iPad Pro 12.9",
-        price: 20000000,
+        name: "iPad Pro 11 inch",
+        price: 22999000,
         quantity: 20,
-        address: "Số 5, Đường JKL, Quận 2, TP.HCM",
-        phone: "0905-678-901",
         supplierId: suppliers[2]._id
       },
       {
-        name: "Surface Pro 9",
-        price: 26000000,
+        name: "Asus ROG Gaming Laptop",
+        price: 35999000,
         quantity: 12,
-        address: "Số 6, Đường MNO, Quận 7, TP.HCM",
-        phone: "0906-789-012",
+        supplierId: suppliers[3]._id
+      },
+      {
+        name: "Sony WH-1000XM4 Headphones",
+        price: 7999000,
+        quantity: 40,
         supplierId: suppliers[2]._id
       },
       {
-        name: "Dell Monitor 27 inch",
-        price: 8000000,
-        quantity: 50,
-        address: "Số 7, Đường PQR, Quận 10, TP.HCM",
-        phone: "0907-890-123",
+        name: "LG 27 inch 4K Monitor",
+        price: 8999000,
+        quantity: 18,
         supplierId: suppliers[3]._id
       },
       {
-        name: "Logitech MX Master 3",
-        price: 2500000,
-        quantity: 100,
-        address: "Số 8, Đường STU, Quận 4, TP.HCM",
-        phone: "0908-901-234",
-        supplierId: suppliers[3]._id
+        name: "Logitech MX Master 3 Mouse",
+        price: 2499000,
+        quantity: 60,
+        supplierId: suppliers[4]._id
+      },
+      {
+        name: "Mechanical Keyboard RGB",
+        price: 3599000,
+        quantity: 35,
+        supplierId: suppliers[4]._id
+      },
+      {
+        name: "Canon EOS R6 Camera",
+        price: 55999000,
+        quantity: 8,
+        supplierId: suppliers[2]._id
+      },
+      {
+        name: "Nintendo Switch OLED",
+        price: 8999000,
+        quantity: 22,
+        supplierId: suppliers[1]._id
       }
     ]);
     console.log(`✅ Created ${products.length} products`);
 
-    // Hiển thị thống kê
-    console.log("\n📊 Database Statistics:");
-    console.log(`- Suppliers: ${suppliers.length}`);
-    console.log(`- Products: ${products.length}`);
-    
-    // Hiển thị danh sách suppliers
-    console.log("\n🏢 Suppliers:");
-    suppliers.forEach(s => {
-      console.log(`  - ${s.name} (${s.phone})`);
-    });
-
-    // Hiển thị danh sách products với supplier
-    console.log("\n📦 Products:");
-    const productsWithSuppliers = await Product.find().populate("supplierId", "name");
-    productsWithSuppliers.forEach(p => {
-      console.log(`  - ${p.name} - $${p.price.toLocaleString()} (${p.supplierId.name})`);
-    });
-
     console.log("\n🎉 Database seeded successfully!");
-    console.log("🌐 Visit http://localhost:3000 to see the application");
+    console.log("\nSample users created:");
+    console.log("Username: admin, Password: 123456");
+    console.log("Username: manager, Password: 123456");
+    
+    console.log(`\n📊 Summary:`);
+    console.log(`- Users: ${users.length}`);
+    console.log(`- Suppliers: ${suppliers.length}`); 
+    console.log(`- Products: ${products.length}`);
 
   } catch (error) {
-    console.error("❌ Error seeding database:", error.message);
+    console.error("❌ Error seeding database:", error);
   } finally {
-    await mongoose.disconnect();
-    console.log("✅ Disconnected from MongoDB");
+    await mongoose.connection.close();
+    console.log("🔌 Database connection closed");
   }
 }
 
+// Chạy seeding
 seedDatabase();

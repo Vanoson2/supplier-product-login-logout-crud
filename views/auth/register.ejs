@@ -1,0 +1,91 @@
+<%- include('../partials/header') %>
+
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-5">
+    <div class="card shadow">
+      <div class="card-header bg-success text-white text-center">
+        <h4><i class="fas fa-user-plus me-2"></i>Đăng ký tài khoản</h4>
+      </div>
+      <div class="card-body">
+        <% if (error) { %>
+          <div class="alert alert-danger">
+            <i class="fas fa-exclamation-triangle me-2"></i><%= error %>
+          </div>
+        <% } %>
+
+        <form action="/auth/register" method="POST">
+          <div class="mb-3">
+            <label for="username" class="form-label">
+              <i class="fas fa-user me-1"></i>Username *
+            </label>
+            <input type="text" class="form-control" id="username" name="username" required 
+                   placeholder="Nhập username">
+          </div>
+
+          <div class="mb-3">
+            <label for="email" class="form-label">
+              <i class="fas fa-envelope me-1"></i>Email *
+            </label>
+            <input type="email" class="form-control" id="email" name="email" required 
+                   placeholder="Nhập email">
+          </div>
+
+          <div class="mb-3">
+            <label for="phone" class="form-label">
+              <i class="fas fa-phone me-1"></i>Số điện thoại *
+            </label>
+            <input type="tel" class="form-control" id="phone" name="phone" required 
+                   placeholder="Nhập số điện thoại">
+          </div>
+          
+          <div class="mb-3">
+            <label for="password" class="form-label">
+              <i class="fas fa-lock me-1"></i>Mật khẩu *
+            </label>
+            <input type="password" class="form-control" id="password" name="password" required 
+                   minlength="6" placeholder="Nhập mật khẩu (tối thiểu 6 ký tự)">
+          </div>
+
+          <div class="mb-3">
+            <label for="confirmPassword" class="form-label">
+              <i class="fas fa-lock me-1"></i>Xác nhận mật khẩu *
+            </label>
+            <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" 
+                   required placeholder="Nhập lại mật khẩu">
+          </div>
+
+          <div class="d-grid">
+            <button type="submit" class="btn btn-success">
+              <i class="fas fa-user-plus me-2"></i>Đăng ký
+            </button>
+          </div>
+        </form>
+
+        <div class="text-center mt-3">
+          <p class="mb-0">
+            Đã có tài khoản? 
+            <a href="/auth/login" class="text-decoration-none">
+              <i class="fas fa-sign-in-alt me-1"></i>Đăng nhập ngay
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Check password confirmation
+document.getElementById('confirmPassword').addEventListener('input', function() {
+  const password = document.getElementById('password').value;
+  const confirmPassword = this.value;
+  
+  if (password !== confirmPassword) {
+    this.setCustomValidity('Mật khẩu xác nhận không khớp');
+  } else {
+    this.setCustomValidity('');
+  }
+});
+</script>
+
+<%- include('../partials/footer') %>
