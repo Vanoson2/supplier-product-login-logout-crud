@@ -1,0 +1,18 @@
+<%- include("../partials/header") %>
+<h2>Edit Supplier</h2>
+<form method="POST" action="/suppliers/<%= supplier._id %>/update" class="card p-3">
+  <div class="mb-3">
+    <label class="form-label">Name</label>
+    <input name="name" class="form-control" value="<%= supplier.name %>" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Address</label>
+    <input name="address" class="form-control" value="<%= supplier.address %>">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Phone</label>
+    <input name="phone" class="form-control" value="<%= supplier.phone %>">
+  </div>
+  <button type="submit" class="btn btn-primary">Update</button>
+</form>
+<%- include("../partials/footer") %>

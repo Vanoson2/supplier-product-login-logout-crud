@@ -1,0 +1,36 @@
+{
+  "name": "supplier-product-crud",
+  "version": "1.0.0",
+  "description": "CRUD Website for Supplier and Product Management using Node.js, MongoDB, and Mongoose with MVC architecture",
+  "main": "app.js",
+  "type": "module",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node app.js",
+    "seed": "node seed.js",
+    "test": "node test-demo.js"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "mongodb",
+    "mongoose",
+    "mvc",
+    "crud",
+    "ejs",
+    "supplier",
+    "product"
+  ],
+  "author": "Thai Van Son",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^17.2.2",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "method-override": "^3.0.0",
+    "mongoose": "^8.18.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

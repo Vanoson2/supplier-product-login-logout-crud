@@ -1,0 +1,122 @@
+<%- include("partials/header") %>
+
+<div class="page-header">
+  <h1><i class="fas fa-home me-3"></i>Product & Supplier Management</h1>
+  <p>Streamline your inventory and supplier relationships</p>
+</div>
+
+<div class="row g-4">
+  <!-- Suppliers Card -->
+  <div class="col-md-6">
+    <div class="card h-100">
+      <div class="card-header">
+        <h4 class="mb-0">
+          <i class="fas fa-truck me-2"></i>
+          Supplier Management
+        </h4>
+      </div>
+      <div class="card-body d-flex flex-column">
+        <p class="card-text">Manage your suppliers, their contact information, and maintain strong business relationships.</p>
+        
+        <div class="row text-center mb-4">
+          <div class="col-6">
+            <i class="fas fa-users fa-2x text-primary mb-2"></i>
+            <h5 class="text-muted">Contacts</h5>
+          </div>
+          <div class="col-6">
+            <i class="fas fa-map-marker-alt fa-2x text-success mb-2"></i>
+            <h5 class="text-muted">Locations</h5>
+          </div>
+        </div>
+        
+        <div class="mt-auto">
+          <div class="d-grid gap-2">
+            <a href="/suppliers" class="btn btn-primary">
+              <i class="fas fa-list me-2"></i>View All Suppliers
+            </a>
+            <a href="/suppliers/new" class="btn btn-outline-primary">
+              <i class="fas fa-plus me-2"></i>Add New Supplier
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Products Card -->
+  <div class="col-md-6">
+    <div class="card h-100">
+      <div class="card-header">
+        <h4 class="mb-0">
+          <i class="fas fa-box me-2"></i>
+          Product Management
+        </h4>
+      </div>
+      <div class="card-body d-flex flex-column">
+        <p class="card-text">Track your inventory, manage product details, pricing, and supplier relationships.</p>
+        
+        <div class="row text-center mb-4">
+          <div class="col-6">
+            <i class="fas fa-boxes fa-2x text-warning mb-2"></i>
+            <h5 class="text-muted">Inventory</h5>
+          </div>
+          <div class="col-6">
+            <i class="fas fa-dollar-sign fa-2x text-success mb-2"></i>
+            <h5 class="text-muted">Pricing</h5>
+          </div>
+        </div>
+        
+        <div class="mt-auto">
+          <div class="d-grid gap-2">
+            <a href="/products" class="btn btn-success">
+              <i class="fas fa-list me-2"></i>View All Products
+            </a>
+            <a href="/products/new" class="btn btn-outline-success">
+              <i class="fas fa-plus me-2"></i>Add New Product
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Features Section -->
+<div class="row mt-5">
+  <div class="col-12">
+    <div class="card">
+      <div class="card-header">
+        <h4 class="mb-0">
+          <i class="fas fa-star me-2"></i>
+          Key Features
+        </h4>
+      </div>
+      <div class="card-body">
+        <div class="row g-4">
+          <div class="col-md-3 text-center">
+            <i class="fas fa-database fa-3x text-primary mb-3"></i>
+            <h5>Data Management</h5>
+            <p class="text-muted">Robust CRUD operations with MongoDB</p>
+          </div>
+          <div class="col-md-3 text-center">
+            <i class="fas fa-shield-alt fa-3x text-success mb-3"></i>
+            <h5>Data Validation</h5>
+            <p class="text-muted">Comprehensive input validation and error handling</p>
+          </div>
+          <div class="col-md-3 text-center">
+            <i class="fas fa-mobile-alt fa-3x text-warning mb-3"></i>
+            <h5>Responsive Design</h5>
+            <p class="text-muted">Modern, mobile-friendly interface</p>
+          </div>
+          <div class="col-md-3 text-center">
+            <i class="fas fa-link fa-3x text-info mb-3"></i>
+            <h5>Relationships</h5>
+            <p class="text-muted">Linked supplier-product relationships</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include("partials/footer") %>
